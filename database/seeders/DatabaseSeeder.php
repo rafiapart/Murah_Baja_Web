@@ -17,10 +17,10 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $kepalaToko = User::create([
-            'name' => 'Hazmi (Kepala Toko)',
+            'name' => 'Hazmi',
             'username' => 'kepalatoko',
             'email' => 'kepalatoko@murahbaja.local',
-            'password' => Hash::make('password'),
+            'password' => Hash::make('admin'),
             'role' => 'kepala_toko',
         ]);
 
@@ -28,7 +28,7 @@ class DatabaseSeeder extends Seeder
             'name' => 'Admin Toko 1',
             'username' => 'admin1',
             'email' => 'admin1@murahbaja.local',
-            'password' => Hash::make('password'),
+            'password' => Hash::make('admin'),
             'role' => 'admin',
         ]);
 

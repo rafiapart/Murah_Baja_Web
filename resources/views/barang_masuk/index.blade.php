@@ -6,8 +6,8 @@
 @section('content')
 <div class="grid grid-cols-1 xl:grid-cols-3 gap-5">
     <div class="xl:col-span-2 bg-white border border-zinc-300 rounded-md overflow-hidden">
-        <div class="px-5 py-3.5 border-b border-zinc-300 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-            <h2 class="text-sm font-bold text-[#141413]">Riwayat Barang Masuk ({{ $barangMasuks->count() }})</h2>
+        <div class="px-5 py-4 border-b border-zinc-300 bg-zinc-50/70 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <h2 class="text-sm font-semibold text-[#141413]">Riwayat Barang Masuk <span class="ml-1 text-xs font-medium text-zinc-500">({{ $barangMasuks->count() }})</span></h2>
             <form method="GET" action="{{ route('barang-masuk.index') }}" class="flex items-center gap-2">
                 <input type="month" name="periode" value="{{ $periode }}"
                        class="rounded border border-zinc-300 px-2.5 py-1.5 text-xs tabular-nums bg-white">
@@ -20,14 +20,14 @@
 
         <div class="overflow-x-auto">
             <table class="w-full text-sm text-left">
-                <thead class="bg-zinc-50 border-b border-zinc-300 text-xs font-semibold text-zinc-700">
+                <thead class="border-b border-zinc-400/70 text-xs font-medium backdrop-blur-sm" style="background-color:rgba(82,82,91,.78);color:#fff">
                 <tr>
                     <th class="px-4 py-2.5">Tanggal</th>
                     <th class="px-4 py-2.5">Barang</th>
                     <th class="px-4 py-2.5">Supplier</th>
                     <th class="px-4 py-2.5 text-right">Jumlah</th>
                     <th class="px-4 py-2.5">Keterangan</th>
-                    <th class="px-4 py-2.5 text-right">Aksi</th>
+                    <th class="px-4 py-2.5 text-right">Edit</th>
                 </tr>
                 </thead>
                 <tbody class="divide-y divide-zinc-200">
@@ -43,7 +43,7 @@
                         <td class="px-4 py-2.5 text-xs text-zinc-600">{{ $bm->keterangan ?? '-' }}</td>
                         <td class="px-4 py-2.5 text-right">
                             <form action="{{ route('barang-masuk.destroy', $bm) }}" method="POST"
-                                  onsubmit="return confirm('Hapus riwayat barang masuk ini? Stok akan dikurangi kembali.')">
+                                  data-confirm="Hapus riwayat barang masuk ini? Stok akan dikurangi kembali.">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="text-xs font-semibold text-[#B42318] hover:underline cursor-pointer">Hapus</button>

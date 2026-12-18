@@ -30,7 +30,6 @@ class HalamanDashRekomendasiStokController extends Controller
             ->orderBy('peringkat')
             ->get();
 
-        $breakdown = $this->topsisService->buildBreakdownForSavedPeriod($periode);
         $availablePeriodes = HasilRekomendasi::query()
             ->select('periode')
             ->distinct()
@@ -41,7 +40,6 @@ class HalamanDashRekomendasiStokController extends Controller
             'periode',
             'kriterias',
             'hasilRekomendasis',
-            'breakdown',
             'availablePeriodes'
         ));
     }

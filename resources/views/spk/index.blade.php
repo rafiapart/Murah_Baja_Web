@@ -31,9 +31,9 @@
         </div>
     </div>
 
-    <div class="px-5 py-3.5 border-b border-zinc-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+    <div class="px-5 py-4 border-b border-zinc-300 bg-zinc-50/70 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
         <div>
-            <h2 class="text-sm font-bold text-[#141413]">Peringkat Prioritas Restok — Periode {{ $periode }}</h2>
+            <h2 class="text-sm font-semibold text-[#141413]">Peringkat Prioritas Restok — Periode {{ $periode }}</h2>
             <p class="text-xs text-zinc-600">Urutan barang paling mendesak dipesan berdasarkan nilai preferensi TOPSIS (V).</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
@@ -56,9 +56,9 @@
     @else
         <div class="overflow-x-auto">
             <table class="w-full text-sm text-left">
-                <thead class="bg-zinc-50 border-b border-zinc-300 text-xs font-semibold text-zinc-700">
+                <thead class="border-b border-zinc-400/70 text-xs font-medium backdrop-blur-sm" style="background-color:rgba(82,82,91,.78);color:#fff">
                 <tr>
-                    <th class="px-4 py-2.5">Rank</th>
+                    <th class="px-4 py-2.5">Peringkat</th>
                     <th class="px-4 py-2.5">Barang</th>
                     <th class="px-4 py-2.5">Supplier</th>
                     <th class="px-4 py-2.5 text-right">Sisa stok</th>
@@ -88,7 +88,7 @@
                         $pct = min(100, max(4, round($hasil->nilai_preferensi * 100)));
                     @endphp
                     <tr class="hover:bg-zinc-50">
-                        <td class="px-4 py-2.5 font-bold tabular-nums text-[#141413]">#{{ $hasil->peringkat }}</td>
+                        <td class="px-4 py-2.5 font-bold tabular-nums text-[#141413]">{{ $hasil->peringkat }}</td>
                         <td class="px-4 py-2.5">
                             <div class="font-semibold text-[#141413]">{{ $hasil->barang->nama_barang }}</div>
                             <div class="text-xs tabular-nums text-zinc-600">{{ $hasil->barang->kode_barang }}</div>
@@ -181,110 +181,6 @@
     </form>
 </div>
 
-@if($breakdown)
-    <details class="bg-white border border-zinc-300 rounded-md overflow-hidden">
-        <summary class="px-5 py-3.5 text-sm font-bold text-[#141413] cursor-pointer hover:bg-zinc-50 select-none">
-            Rincian Matriks Perhitungan TOPSIS (X, R, Y, dan Solusi Ideal A+ / A-)
-        </summary>
-        <div class="p-5 border-t border-zinc-300 space-y-6">
-            <div>
-                <h3 class="text-xs font-bold text-[#141413] mb-2">1. Matriks Keputusan (X) &amp; Nilai Pembagi</h3>
-                <div class="overflow-x-auto border border-zinc-300 rounded">
-                    <table class="w-full text-xs text-left">
-                        <thead class="bg-zinc-50 border-b border-zinc-300 text-zinc-700">
-                        <tr>
-                            <th class="px-3 py-2">Barang</th>
-                            @foreach($breakdown['kriterias'] as $k)
-                                <th class="px-3 py-2 text-right">{{ $k->kode_kriteria }} ({{ $k->nama_kriteria }})</th>
-                            @endforeach
-                        </tr>
-                        </thead>
-                        <tbody class="divide-y divide-zinc-200">
-                        @foreach($breakdown['barangs'] as $b)
-                            <tr>
-                                <td class="px-3 py-2 font-medium text-[#141413]">{{ $b->nama_barang }}</td>
-                                @foreach($breakdown['kriterias'] as $k)
-                                    <td class="px-3 py-2 text-right tabular-nums">{{ number_format($breakdown['matrix_x'][$b->id][$k->kode_kriteria], 2, ',', '.') }}</td>
-                                @endforeach
-                            </tr>
-                        @endforeach
-                        <tr class="bg-zinc-50 font-semibold">
-                            <td class="px-3 py-2">Pembagi (&radic;&Sigma;x&sup2;)</td>
-                            @foreach($breakdown['kriterias'] as $k)
-                                <td class="px-3 py-2 text-right tabular-nums">{{ number_format($breakdown['divisors'][$k->kode_kriteria], 4) }}</td>
-                            @endforeach
-                        </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-
-            <div>
-                <h3 class="text-xs font-bold text-[#141413] mb-2">2. Matriks Keputusan Ternormalisasi (R)</h3>
-                <div class="overflow-x-auto border border-zinc-300 rounded">
-                    <table class="w-full text-xs text-left">
-                        <thead class="bg-zinc-50 border-b border-zinc-300 text-zinc-700">
-                        <tr>
-                            <th class="px-3 py-2">Barang</th>
-                            @foreach($breakdown['kriterias'] as $k)
-                                <th class="px-3 py-2 text-right">{{ $k->kode_kriteria }}</th>
-                            @endforeach
-                        </tr>
-                        </thead>
-                        <tbody class="divide-y divide-zinc-200">
-                        @foreach($breakdown['barangs'] as $b)
-                            <tr>
-                                <td class="px-3 py-2 font-medium text-[#141413]">{{ $b->nama_barang }}</td>
-                                @foreach($breakdown['kriterias'] as $k)
-                                    <td class="px-3 py-2 text-right tabular-nums">{{ number_format($breakdown['matrix_r'][$b->id][$k->kode_kriteria], 4) }}</td>
-                                @endforeach
-                            </tr>
-                        @endforeach
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-
-            <div>
-                <h3 class="text-xs font-bold text-[#141413] mb-2">3. Matriks Ternormalisasi Terbobot (Y) &amp; Solusi Ideal (A+ / A-)</h3>
-                <div class="overflow-x-auto border border-zinc-300 rounded">
-                    <table class="w-full text-xs text-left">
-                        <thead class="bg-zinc-50 border-b border-zinc-300 text-zinc-700">
-                        <tr>
-                            <th class="px-3 py-2">Barang</th>
-                            @foreach($breakdown['kriterias'] as $k)
-                                <th class="px-3 py-2 text-right">{{ $k->kode_kriteria }} (w={{ number_format($breakdown['weights'][$k->kode_kriteria], 2) }})</th>
-                            @endforeach
-                        </tr>
-                        </thead>
-                        <tbody class="divide-y divide-zinc-200">
-                        @foreach($breakdown['barangs'] as $b)
-                            <tr>
-                                <td class="px-3 py-2 font-medium text-[#141413]">{{ $b->nama_barang }}</td>
-                                @foreach($breakdown['kriterias'] as $k)
-                                    <td class="px-3 py-2 text-right tabular-nums">{{ number_format($breakdown['matrix_y'][$b->id][$k->kode_kriteria], 4) }}</td>
-                                @endforeach
-                            </tr>
-                        @endforeach
-                        <tr class="bg-green-50 font-semibold text-[#166534]">
-                            <td class="px-3 py-2">Solusi Ideal Positif (A+)</td>
-                            @foreach($breakdown['kriterias'] as $k)
-                                <td class="px-3 py-2 text-right tabular-nums">{{ number_format($breakdown['ideal_pos'][$k->kode_kriteria], 4) }}</td>
-                            @endforeach
-                        </tr>
-                        <tr class="bg-red-50 font-semibold text-[#B42318]">
-                            <td class="px-3 py-2">Solusi Ideal Negatif (A-)</td>
-                            @foreach($breakdown['kriterias'] as $k)
-                                <td class="px-3 py-2 text-right tabular-nums">{{ number_format($breakdown['ideal_neg'][$k->kode_kriteria], 4) }}</td>
-                            @endforeach
-                        </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-    </details>
-@endif
 @endsection
 
 @push('scripts')

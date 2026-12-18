@@ -71,12 +71,12 @@
 
 @if(in_array($jenis, ['ringkasan', 'rekomendasi']) && $rekomendasis->isNotEmpty())
     <div class="bg-white border border-zinc-300 rounded-md overflow-hidden">
-        <div class="px-5 py-3.5 border-b border-zinc-300">
-            <h2 class="text-sm font-bold text-[#141413]">Peringkat Rekomendasi Restok TOPSIS — {{ $periode }}</h2>
+        <div class="px-5 py-4 border-b border-zinc-300 bg-zinc-50/70">
+            <h2 class="text-sm font-semibold text-[#141413]">Peringkat Rekomendasi Restok TOPSIS — {{ $periode }}</h2>
         </div>
         <div class="overflow-x-auto">
             <table class="w-full text-sm text-left">
-                <thead class="bg-zinc-50 border-b border-zinc-300 text-xs font-semibold text-zinc-700">
+                <thead class="border-b border-zinc-400/70 text-xs font-medium backdrop-blur-sm" style="background-color:rgba(82,82,91,.78);color:#fff">
                 <tr>
                     <th class="px-4 py-2.5">Peringkat</th>
                     <th class="px-4 py-2.5">Barang</th>
@@ -97,7 +97,7 @@
                         };
                     @endphp
                     <tr class="hover:bg-zinc-50">
-                        <td class="px-4 py-2.5 font-bold tabular-nums">#{{ $r->peringkat }}</td>
+                        <td class="px-4 py-2.5 font-bold tabular-nums">{{ $r->peringkat }}</td>
                         <td class="px-4 py-2.5 font-medium text-[#141413]">{{ $r->barang->nama_barang ?? '-' }}</td>
                         <td class="px-4 py-2.5 text-xs text-zinc-700">{{ $r->barang->supplier->nama_supplier ?? '-' }}</td>
                         <td class="px-4 py-2.5 text-right tabular-nums">{{ number_format($r->sisa_stok) }}</td>
@@ -116,12 +116,12 @@
 
 @if(in_array($jenis, ['ringkasan', 'stok']) && $barangs->isNotEmpty())
     <div class="bg-white border border-zinc-300 rounded-md overflow-hidden">
-        <div class="px-5 py-3.5 border-b border-zinc-300">
-            <h2 class="text-sm font-bold text-[#141413]">Rekap Stok Barang Saat Ini</h2>
+        <div class="px-5 py-4 border-b border-zinc-300 bg-zinc-50/70">
+            <h2 class="text-sm font-semibold text-[#141413]">Rekap Stok Barang Saat Ini</h2>
         </div>
         <div class="overflow-x-auto">
             <table class="w-full text-sm text-left">
-                <thead class="bg-zinc-50 border-b border-zinc-300 text-xs font-semibold text-zinc-700">
+                <thead class="border-b border-zinc-400/70 text-xs font-medium backdrop-blur-sm" style="background-color:rgba(82,82,91,.78);color:#fff">
                 <tr>
                     <th class="px-4 py-2.5">Kode</th>
                     <th class="px-4 py-2.5">Nama barang</th>
@@ -154,12 +154,12 @@
 
 @if(in_array($jenis, ['ringkasan', 'barang_masuk']) && $barangMasuks->isNotEmpty())
     <div class="bg-white border border-zinc-300 rounded-md overflow-hidden">
-        <div class="px-5 py-3.5 border-b border-zinc-300">
-            <h2 class="text-sm font-bold text-[#141413]">Data Barang Masuk — {{ $periode }}</h2>
+        <div class="px-5 py-4 border-b border-zinc-300 bg-zinc-50/70">
+            <h2 class="text-sm font-semibold text-[#141413]">Data Barang Masuk — {{ $periode }}</h2>
         </div>
         <div class="overflow-x-auto">
             <table class="w-full text-sm text-left">
-                <thead class="bg-zinc-50 border-b border-zinc-300 text-xs font-semibold text-zinc-700">
+                <thead class="border-b border-zinc-400/70 text-xs font-medium backdrop-blur-sm" style="background-color:rgba(82,82,91,.78);color:#fff">
                 <tr>
                     <th class="px-4 py-2.5">Tanggal</th>
                     <th class="px-4 py-2.5">Barang</th>
@@ -186,12 +186,12 @@
 
 @if(in_array($jenis, ['ringkasan', 'barang_keluar']) && $barangKeluars->isNotEmpty())
     <div class="bg-white border border-zinc-300 rounded-md overflow-hidden">
-        <div class="px-5 py-3.5 border-b border-zinc-300">
-            <h2 class="text-sm font-bold text-[#141413]">Data Barang Keluar / Penjualan — {{ $periode }}</h2>
+        <div class="px-5 py-4 border-b border-zinc-300 bg-zinc-50/70">
+            <h2 class="text-sm font-semibold text-[#141413]">Data Barang Keluar / Penjualan — {{ $periode }}</h2>
         </div>
         <div class="overflow-x-auto">
             <table class="w-full text-sm text-left">
-                <thead class="bg-zinc-50 border-b border-zinc-300 text-xs font-semibold text-zinc-700">
+                <thead class="border-b border-zinc-400/70 text-xs font-medium backdrop-blur-sm" style="background-color:rgba(82,82,91,.78);color:#fff">
                 <tr>
                     <th class="px-4 py-2.5">Tanggal</th>
                     <th class="px-4 py-2.5">No. nota</th>

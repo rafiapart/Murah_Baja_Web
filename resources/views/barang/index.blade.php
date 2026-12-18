@@ -6,8 +6,8 @@
 @section('content')
 <div class="grid grid-cols-1 xl:grid-cols-3 gap-5">
     <div class="xl:col-span-2 bg-white border border-zinc-300 rounded-md overflow-hidden">
-        <div class="px-5 py-3.5 border-b border-zinc-300 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-            <h2 class="text-sm font-bold text-[#141413]">Daftar Barang ({{ $barangs->count() }})</h2>
+        <div class="px-5 py-4 border-b border-zinc-300 bg-zinc-50/70 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <h2 class="text-sm font-semibold text-[#141413]">Daftar Barang <span class="ml-1 text-xs font-medium text-zinc-500">({{ $barangs->count() }})</span></h2>
             <form method="GET" action="{{ route('barang.index') }}" class="flex flex-wrap items-center gap-2">
                 <input type="text" name="q" value="{{ $search }}" placeholder="Cari kode atau nama..."
                        class="rounded border border-zinc-300 px-3 py-1.5 text-xs bg-white">
@@ -28,7 +28,7 @@
 
         <div class="overflow-x-auto">
             <table class="w-full text-sm text-left">
-                <thead class="bg-zinc-50 border-b border-zinc-300 text-xs font-semibold text-zinc-700">
+                <thead class="border-b border-zinc-400/70 text-xs font-medium backdrop-blur-sm" style="background-color:rgba(82,82,91,.78);color:#fff">
                 <tr>
                     <th class="px-4 py-2.5">Kode &amp; nama barang</th>
                     <th class="px-4 py-2.5">Kategori</th>
@@ -37,7 +37,7 @@
                     <th class="px-4 py-2.5 text-right">Harga beli</th>
                     <th class="px-4 py-2.5 text-right">Harga jual</th>
                     <th class="px-4 py-2.5 text-right">Margin</th>
-                    <th class="px-4 py-2.5 text-right">Aksi</th>
+                    <th class="px-4 py-2.5 text-right">Edit</th>
                 </tr>
                 </thead>
                 <tbody class="divide-y divide-zinc-200">
@@ -62,7 +62,7 @@
                             <a href="{{ route('barang.index', ['edit' => $b->id]) }}"
                                class="text-xs font-semibold text-[#175CD3] hover:underline mr-2">Ubah</a>
                             <form action="{{ route('barang.destroy', $b) }}" method="POST" class="inline"
-                                  onsubmit="return confirm('Hapus barang {{ $b->nama_barang }}?')">
+                                  data-confirm="Hapus barang {{ $b->nama_barang }}?">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="text-xs font-semibold text-[#B42318] hover:underline cursor-pointer">Hapus</button>

@@ -16,6 +16,7 @@
         th { background-color: #f4f4f2; font-weight: bold; font-size: 9px; }
         .num { text-align: right; }
         .summary { margin-bottom: 10px; background: #f8fafc; border: 1px solid #cbd5e1; padding: 8px; }
+        .report-section { page-break-inside: avoid; break-inside: avoid-page; }
         .footer { margin-top: 24px; text-align: right; font-size: 10px; }
     </style>
 </head>
@@ -39,11 +40,12 @@
 </div>
 
 @if(in_array($jenis, ['ringkasan', 'rekomendasi']) && $rekomendasis->isNotEmpty())
+    <div class="report-section">
     <h2>Hasil Rekomendasi Restok Metode TOPSIS (Periode {{ $periode }})</h2>
     <table>
         <thead>
         <tr>
-            <th>Rank</th>
+            <th>Peringkat</th>
             <th>Nama Barang</th>
             <th>Supplier</th>
             <th class="num">Stok</th>
@@ -57,7 +59,7 @@
         <tbody>
         @foreach($rekomendasis as $r)
             <tr>
-                <td>#{{ $r->peringkat }}</td>
+                <td>{{ $r->peringkat }}</td>
                 <td>{{ $r->barang->nama_barang ?? '-' }}</td>
                 <td>{{ $r->barang->supplier->nama_supplier ?? '-' }}</td>
                 <td class="num">{{ number_format($r->sisa_stok) }}</td>
@@ -70,9 +72,11 @@
         @endforeach
         </tbody>
     </table>
+    </div>
 @endif
 
 @if(in_array($jenis, ['ringkasan', 'stok']) && $barangs->isNotEmpty())
+    <div class="report-section">
     <h2>Data Stok Barang</h2>
     <table>
         <thead>
@@ -102,9 +106,11 @@
         @endforeach
         </tbody>
     </table>
+    </div>
 @endif
 
 @if(in_array($jenis, ['ringkasan', 'barang_masuk']) && $barangMasuks->isNotEmpty())
+    <div class="report-section">
     <h2>Data Barang Masuk (Periode {{ $periode }})</h2>
     <table>
         <thead>
@@ -128,9 +134,11 @@
         @endforeach
         </tbody>
     </table>
+    </div>
 @endif
 
 @if(in_array($jenis, ['ringkasan', 'barang_keluar']) && $barangKeluars->isNotEmpty())
+    <div class="report-section">
     <h2>Data Barang Keluar / Penjualan (Periode {{ $periode }})</h2>
     <table>
         <thead>
@@ -156,6 +164,7 @@
         @endforeach
         </tbody>
     </table>
+    </div>
 @endif
 
 <div class="footer">

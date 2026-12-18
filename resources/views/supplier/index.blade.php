@@ -6,20 +6,20 @@
 @section('content')
 <div class="grid grid-cols-1 xl:grid-cols-3 gap-5">
     <div class="xl:col-span-2 bg-white border border-zinc-300 rounded-md overflow-hidden">
-        <div class="px-5 py-3.5 border-b border-zinc-300">
-            <h2 class="text-sm font-bold text-[#141413]">Daftar Supplier ({{ $suppliers->count() }})</h2>
+        <div class="px-5 py-4 border-b border-zinc-300 bg-zinc-50/70">
+            <h2 class="text-sm font-semibold text-[#141413]">Daftar Supplier <span class="ml-1 text-xs font-medium text-zinc-500">({{ $suppliers->count() }})</span></h2>
         </div>
 
         <div class="overflow-x-auto">
             <table class="w-full text-sm text-left">
-                <thead class="bg-zinc-50 border-b border-zinc-300 text-xs font-semibold text-zinc-700">
+                <thead class="border-b border-zinc-400/70 text-xs font-medium backdrop-blur-sm" style="background-color:rgba(82,82,91,.78);color:#fff">
                 <tr>
                     <th class="px-4 py-2.5">Nama supplier</th>
                     <th class="px-4 py-2.5">No. telepon</th>
                     <th class="px-4 py-2.5">Alamat</th>
                     <th class="px-4 py-2.5 text-right">Lead time</th>
                     <th class="px-4 py-2.5 text-right">Barang</th>
-                    <th class="px-4 py-2.5 text-right">Aksi</th>
+                    <th class="px-4 py-2.5 text-right">Edit</th>
                 </tr>
                 </thead>
                 <tbody class="divide-y divide-zinc-200">
@@ -34,7 +34,7 @@
                             <a href="{{ route('supplier.index', ['edit' => $s->id]) }}"
                                class="text-xs font-semibold text-[#175CD3] hover:underline mr-2">Ubah</a>
                             <form action="{{ route('supplier.destroy', $s) }}" method="POST" class="inline"
-                                  onsubmit="return confirm('Hapus supplier {{ $s->nama_supplier }}?')">
+                                  data-confirm="Hapus supplier {{ $s->nama_supplier }}?">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="text-xs font-semibold text-[#B42318] hover:underline cursor-pointer">Hapus</button>

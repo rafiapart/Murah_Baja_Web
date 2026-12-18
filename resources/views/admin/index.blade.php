@@ -6,41 +6,50 @@
 @section('content')
 <div class="grid grid-cols-1 xl:grid-cols-3 gap-5">
     <div class="xl:col-span-2 bg-white border border-zinc-300 rounded-md overflow-hidden">
-        <div class="px-5 py-3.5 border-b border-zinc-300">
-            <h2 class="text-sm font-bold text-[#141413]">Daftar Akun Pengguna ({{ $users->count() }})</h2>
+        <div class="px-5 py-4 border-b border-zinc-300 bg-zinc-50/70">
+            <h2 class="text-sm font-semibold text-[#141413]">Daftar Akun Pengguna <span class="ml-1 text-xs font-medium text-zinc-500">({{ $users->count() }})</span></h2>
         </div>
 
         <div class="overflow-x-auto">
-            <table class="w-full text-sm text-left">
-                <thead class="bg-zinc-50 border-b border-zinc-300 text-xs font-semibold text-zinc-700">
+            <table class="w-full min-w-[760px] table-fixed text-sm text-left">
+                <colgroup>
+                    <col class="w-[34%]">
+                    <col class="w-[22%]">
+                    <col class="w-[24%]">
+                    <col class="w-[20%]">
+                </colgroup>
+                <thead class="border-b border-zinc-400/70 text-xs font-medium backdrop-blur-sm" style="background-color:rgba(82,82,91,.78);color:#fff">
                 <tr>
-                    <th class="px-4 py-2.5">Nama lengkap</th>
-                    <th class="px-4 py-2.5">Username</th>
-                    <th class="px-4 py-2.5">Hak akses</th>
-                    <th class="px-4 py-2.5 text-right">Aksi</th>
+                    <th class="px-4 py-3 whitespace-nowrap" style="color:#fff">Nama lengkap</th>
+                    <th class="px-4 py-3 whitespace-nowrap" style="color:#fff">Username</th>
+                    <th class="px-4 py-3 whitespace-nowrap" style="color:#fff">Hak akses</th>
+                    <th class="px-4 py-3 text-right whitespace-nowrap" style="color:#fff">Edit</th>
                 </tr>
                 </thead>
                 <tbody class="divide-y divide-zinc-200">
                 @foreach($users as $u)
+                    @php
+                        $displayName = preg_replace('/\s*\([^)]*\)\s*$/', '', $u->name);
+                    @endphp
                     <tr class="hover:bg-zinc-50">
-                        <td class="px-4 py-2.5 font-semibold text-[#141413]">
-                            {{ $u->name }}
+                        <td class="px-4 py-3 font-semibold text-[#141413]">
+                            {{ $displayName }}{{ $u->isKepalaToko() ? ' (Kepala Toko)' : '' }}
                             @if($u->id === auth()->id())
                                 <span class="ml-1 text-[11px] px-1.5 py-0.5 rounded border border-zinc-300 bg-zinc-100 text-zinc-700">Aktif</span>
                             @endif
                         </td>
-                        <td class="px-4 py-2.5 text-xs text-zinc-700">{{ $u->username }}</td>
-                        <td class="px-4 py-2.5">
+                        <td class="px-4 py-3 text-xs text-zinc-700">{{ $u->username }}</td>
+                        <td class="px-4 py-3">
                             <span class="px-2 py-0.5 rounded border text-xs font-semibold {{ $u->isKepalaToko() ? 'bg-blue-50 text-[#175CD3] border-blue-200' : 'bg-zinc-100 text-zinc-800 border-zinc-300' }}">
                                 {{ $u->roleLabel() }}
                             </span>
                         </td>
-                        <td class="px-4 py-2.5 text-right whitespace-nowrap">
+                        <td class="px-4 py-3 text-right whitespace-nowrap">
                             <a href="{{ route('admin.index', ['edit' => $u->id]) }}"
                                class="text-xs font-semibold text-[#175CD3] hover:underline mr-2">Ubah</a>
                             @if($u->id !== auth()->id())
                                 <form action="{{ route('admin.destroy', $u) }}" method="POST" class="inline"
-                                      onsubmit="return confirm('Hapus akun {{ $u->username }}?')">
+                                      data-confirm="Hapus akun {{ $u->username }}?">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="text-xs font-semibold text-[#B42318] hover:underline cursor-pointer">Hapus</button>
