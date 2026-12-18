@@ -1,59 +1,128 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Murah Baja — Sistem Pengelolaan Restok TOPSIS
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi web untuk pengelolaan stok, transaksi barang, supplier, monitoring, dan rekomendasi restok barang pada Toko Murah Baja menggunakan metode TOPSIS.
 
-## About Laravel
+## Fitur Utama
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- Autentikasi dan pembagian akses Kepala Toko serta Admin.
+- Pengelolaan akun, barang, supplier, barang masuk, dan barang keluar/penjualan.
+- Perhitungan otomatis stok dan riwayat transaksi.
+- Rekomendasi prioritas restok dengan metode TOPSIS.
+- Pengaturan bobot kriteria dan penyimpanan hasil per periode.
+- Monitoring data serta laporan PDF.
+- Tampilan responsif untuk desktop dan perangkat mobile.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Teknologi
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- PHP 8.2+ dan Laravel 12
+- SQLite
+- Tailwind CSS 4 dan Vite
+- DomPDF
+- Motion dan Lenis
 
-## Learning Laravel
+## Persyaratan
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+- PHP 8.2 atau lebih baru dengan ekstensi yang dibutuhkan Laravel
+- Composer
+- Node.js dan npm
+- SQLite
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Instalasi Lokal
 
-## Laravel Sponsors
+1. Masuk ke folder proyek.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+   ```bash
+   cd MURAH_BAJA_WEB
+   ```
 
-### Premium Partners
+2. Instal dependency PHP dan JavaScript.
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+   ```bash
+   composer install
+   npm install
+   ```
 
-## Contributing
+3. Siapkan file konfigurasi lingkungan.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
 
-## Code of Conduct
+4. Konfigurasi SQLite pada `.env`.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+   ```env
+   DB_CONNECTION=sqlite
+   SESSION_DRIVER=database
+   CACHE_STORE=database
+   QUEUE_CONNECTION=database
+   ```
 
-## Security Vulnerabilities
+   Pastikan file `database/database.sqlite` tersedia.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+5. Jalankan migrasi dan seeder.
 
-## License
+   ```bash
+   php artisan migrate:fresh --seed
+   npm run build
+   ```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+6. Jalankan aplikasi.
+
+   ```bash
+   php artisan serve
+   ```
+
+   Buka `http://127.0.0.1:8000`.
+
+## Akun Bawaan
+
+Password bawaan untuk akun berikut adalah `admin`.
+
+| Nama | Username | Peran |
+|---|---|---|
+| Hazmi | `kepalatoko` | Kepala Toko |
+| Admin Toko 1 | `admin1` | Admin |
+
+## Penggunaan TOPSIS
+
+1. Buka menu **Rekomendasi Stok (SPK)**.
+2. Pilih periode perhitungan.
+3. Isi bobot C1–C5 pada bagian **Kriteria & Bobot Penilaian TOPSIS**.
+4. Pastikan total bobot tepat `1.00`.
+5. Klik **Hitung TOPSIS** untuk menyimpan hasil periode.
+
+Kriteria bawaan:
+
+| Kode | Kriteria | Jenis |
+|---|---|---|
+| C1 | Sisa Stok | Cost |
+| C2 | Rata-rata Penjualan per Minggu | Benefit |
+| C3 | Lead Time Supplier | Benefit |
+| C4 | Margin Keuntungan | Benefit |
+| C5 | Harga Beli per Unit | Cost |
+
+Bobot bawaan: C1 `0.30`, C2 `0.25`, C3 `0.15`, C4 `0.20`, dan C5 `0.10`.
+
+Bobot menggunakan skala `0–1`; misalnya `0.30` sama dengan 30%. Nilai yang lebih besar pada kriteria benefit dianggap lebih baik, sedangkan pada kriteria cost nilai yang lebih kecil dianggap lebih baik.
+
+## Pengujian
+
+```bash
+php artisan test
+```
+
+Untuk memperbarui aset frontend saat mengembangkan:
+
+```bash
+npm run dev
+```
+
+## Tim Pengembang
+
+- Maula Fajarina Kuswandi (Ketua) — NPM 5520124047
+- Muhammad Rafi Abdullah — NPM 5520124052
+
+## Lisensi
+
+Proyek ini dikembangkan untuk kebutuhan akademik dan operasional Toko Murah Baja.
