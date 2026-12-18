@@ -16,19 +16,23 @@
         th { background-color: #f4f4f2; font-weight: bold; font-size: 9px; }
         .num { text-align: right; }
         .summary { margin-bottom: 10px; background: #f8fafc; border: 1px solid #cbd5e1; padding: 8px; }
-        .report-section { page-break-inside: avoid; break-inside: avoid-page; }
+        .report-section { page-break-inside: auto; break-inside: auto; }
+        table { page-break-inside: auto; }
+        tr { page-break-inside: avoid; break-inside: avoid-page; }
+        thead { display: table-header-group; }
+        h2 { page-break-after: avoid; break-after: avoid-page; }
         .footer { margin-top: 24px; text-align: right; font-size: 10px; }
     </style>
 </head>
 <body>
 <div class="header">
     <div class="store">Toko Murah Baja (Cianjur)</div>
-    <div class="title">SISTEM INFORMASI PENGELOLAAN RESTOK BARANG DENGAN METODE TOPSIS</div>
     <div class="meta">
         Laporan: <strong>{{ strtoupper(str_replace('_', ' ', $jenis)) }}</strong> |
         Periode: <strong>{{ $periode }}</strong> |
         Dicetak oleh: {{ $dicetakOleh }} ({{ $dicetakPada }})
     </div>
+    <div class="title">SISTEM INFORMASI PENGELOLAAN RESTOK BARANG DENGAN METODE TOPSIS PADA TOKO MURAH BAJA</div>
 </div>
 
 <div class="summary">

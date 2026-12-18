@@ -183,9 +183,56 @@ class DatabaseSeeder extends Seeder
                 'harga_jual' => 110700, // margin 13%
                 'keluar_desember' => 60, // 60 / 4 = 15/minggu
             ],
+            [
+                'supplier_id' => $supBajaUtama->id,
+                'kode_barang' => 'BRG-007',
+                'nama_barang' => 'Bondek Galvanis 0,75 mm',
+                'kategori' => 'Bondek',
+                'satuan' => 'lembar',
+                'stok' => 32,
+                'stok_minimum' => 18,
+                'harga_beli' => 125000,
+                'harga_jual' => 142000,
+                'keluar_desember' => 72,
+            ],
+            [
+                'supplier_id' => $supSikuMakmur->id,
+                'kode_barang' => 'BRG-008',
+                'nama_barang' => 'Wiremesh M8',
+                'kategori' => 'Wiremesh',
+                'satuan' => 'lembar',
+                'stok' => 28,
+                'stok_minimum' => 15,
+                'harga_beli' => 210000,
+                'harga_jual' => 238000,
+                'keluar_desember' => 48,
+            ],
+            [
+                'supplier_id' => $supKrakatau->id,
+                'kode_barang' => 'BRG-009',
+                'nama_barang' => 'Pipa Besi 1 1/2 Inch (6 m)',
+                'kategori' => 'Pipa Besi',
+                'satuan' => 'batang',
+                'stok' => 22,
+                'stok_minimum' => 12,
+                'harga_beli' => 165000,
+                'harga_jual' => 188000,
+                'keluar_desember' => 36,
+            ],
+            [
+                'supplier_id' => $supGalvanis->id,
+                'kode_barang' => 'BRG-010',
+                'nama_barang' => 'Atap Spandek Galvanis 0,30 mm',
+                'kategori' => 'Atap',
+                'satuan' => 'lembar',
+                'stok' => 18,
+                'stok_minimum' => 20,
+                'harga_beli' => 145000,
+                'harga_jual' => 168000,
+                'keluar_desember' => 52,
+            ],
         ];
 
-        $notaCounter = 1;
         foreach ($barangData as $index => $item) {
             $keluarTotal = $item['keluar_desember'];
             unset($item['keluar_desember']);
@@ -207,24 +254,24 @@ class DatabaseSeeder extends Seeder
             $part2 = $keluarTotal - $part1;
 
             BarangKeluar::create([
-                'no_nota' => sprintf('PJ-202612-%04d', $notaCounter++),
+                'no_nota' => 'PJ-202612-' . random_int(100000, 999999),
                 'barang_id' => $barang->id,
                 'user_id' => $admin->id,
                 'jumlah' => $part1,
                 'harga_jual' => $barang->harga_jual,
                 'subtotal' => $part1 * $barang->harga_jual,
-                'tanggal_keluar' => sprintf('2026-12-%02d', 4 + $index),
+                'tanggal_keluar' => sprintf('2026-12-%02d', 1 + ($index * 2)),
                 'keterangan' => 'Penjualan minggu 1-2 Desember 2026',
             ]);
 
             BarangKeluar::create([
-                'no_nota' => sprintf('PJ-202612-%04d', $notaCounter++),
+                'no_nota' => 'PJ-202612-' . random_int(100000, 999999),
                 'barang_id' => $barang->id,
                 'user_id' => $kepalaToko->id,
                 'jumlah' => $part2,
                 'harga_jual' => $barang->harga_jual,
                 'subtotal' => $part2 * $barang->harga_jual,
-                'tanggal_keluar' => sprintf('2026-12-%02d', 11 + $index),
+                'tanggal_keluar' => sprintf('2026-12-%02d', 2 + ($index * 2)),
                 'keterangan' => 'Penjualan minggu 3 Desember 2026',
             ]);
         }

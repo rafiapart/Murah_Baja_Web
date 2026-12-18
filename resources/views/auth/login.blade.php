@@ -13,11 +13,9 @@
 <div id="toast-stack" class="fixed right-4 bottom-4 z-[70] flex w-[calc(100%-2rem)] max-w-sm flex-col gap-2" aria-live="polite" aria-atomic="true"></div>
 <div class="w-full max-w-md space-y-4">
     <div class="bg-white border border-zinc-300 rounded-md overflow-hidden">
-        <div class="px-6 py-5 border-b border-zinc-300 border-t-4 border-t-[#175CD3]">
-            <div class="text-xs font-semibold text-[#175CD3]">Toko Murah Baja — Cianjur</div>
-            <h1 class="text-sm sm:text-base font-bold leading-snug text-[#141413] mt-1">
-                SISTEM INFORMASI PENGELOLAAN RESTOK BARANG DENGAN METODE TOPSIS PADA TOKO MURAH BAJA
-            </h1>
+        <div class="px-6 py-5 border-b border-zinc-300 border-t-4 border-t-[#175CD3] text-center">
+            <img src="{{ asset('images/murah-baja-logo-transparent.png') }}" alt="Murah Baja" class="mx-auto h-32 w-32 object-contain">
+            <h1 class="mt-2 text-base font-bold text-[#141413]">Login Akun</h1>
         </div>
 
         <form action="{{ route('login.post') }}" method="POST" class="p-6 space-y-4">

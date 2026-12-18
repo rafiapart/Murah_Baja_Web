@@ -34,7 +34,7 @@
     <div class="px-5 py-4 border-b border-zinc-300 bg-zinc-50/70 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
         <div>
             <h2 class="text-sm font-semibold text-[#141413]">Peringkat Prioritas Restok — Periode {{ $periode }}</h2>
-            <p class="text-xs text-zinc-600">Urutan barang paling mendesak dipesan berdasarkan nilai preferensi TOPSIS (V).</p>
+            <p class="text-xs text-zinc-600">Urutan berdasarkan nilai preferensi TOPSIS (V).</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
             @if($availablePeriodes->isNotEmpty())

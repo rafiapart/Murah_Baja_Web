@@ -15,9 +15,12 @@
 
     <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-40 w-60 bg-white border-r border-zinc-300 flex flex-col transform -translate-x-full transition-transform duration-150 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 lg:shrink-0">
         <div class="px-4 py-4 border-b border-zinc-300 flex items-center justify-between">
-            <div>
-                <div class="text-sm font-bold text-[#141413] tracking-tight">Toko Murah Baja</div>
-                <div class="text-xs text-zinc-600 mt-0.5">Pengelolaan Restok TOPSIS</div>
+            <div class="flex min-w-0 items-center gap-2">
+                <img src="{{ asset('images/murah-baja-logo-transparent.png') }}" alt="Murah Baja" class="h-16 w-16 shrink-0 object-contain">
+                <div class="min-w-0">
+                    <div class="text-sm font-bold leading-tight text-[#141413]">Murah Baja</div>
+                    <div class="mt-1 text-[11px] leading-tight text-zinc-600">Pengelolaan Restok TOPSIS</div>
+                </div>
             </div>
             <button type="button" class="lg:hidden text-zinc-600 hover:text-[#141413] p-1 rounded focus-visible:outline-2 focus-visible:outline-[#175CD3]" onclick="toggleSidebar(false)" aria-label="Tutup menu">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
@@ -89,9 +92,10 @@
                 <button type="button" class="lg:hidden p-1.5 rounded border border-zinc-300 text-zinc-700 hover:bg-zinc-100" onclick="toggleSidebar(true)" aria-label="Buka menu">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
                 </button>
+                <img src="{{ asset('images/murah-baja-logo-transparent.png') }}" alt="" class="h-10 w-10 shrink-0 object-contain lg:hidden">
                 <div class="min-w-0">
                     <h1 class="text-base sm:text-lg font-bold text-[#141413] truncate">@yield('page_title')</h1>
-                    <p class="text-xs text-zinc-600 truncate">Sistem Informasi Pengelolaan Restok Barang dengan Metode TOPSIS pada Toko Murah Baja</p>
+                    <p class="text-xs text-zinc-600 leading-snug">Sistem Informasi Pengelolaan Restok Barang dengan Metode TOPSIS pada Toko Murah Baja</p>
                 </div>
             </div>
             <div class="hidden sm:block text-xs font-medium text-zinc-600 shrink-0">

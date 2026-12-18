@@ -26,15 +26,19 @@ class MurahBajaSystemTest extends TestCase
             ->orderBy('peringkat')
             ->get();
 
-        $this->assertCount(6, $hasil);
+        $this->assertCount(10, $hasil);
 
         $expected = [
-            ['kode' => 'BRG-004', 'v' => 0.7372, 'status' => 'Sangat Prioritas'],
-            ['kode' => 'BRG-001', 'v' => 0.6297, 'status' => 'Sangat Prioritas'],
-            ['kode' => 'BRG-002', 'v' => 0.5930, 'status' => 'Prioritas'],
-            ['kode' => 'BRG-005', 'v' => 0.4959, 'status' => 'Prioritas'],
-            ['kode' => 'BRG-006', 'v' => 0.3370, 'status' => 'Belum Mendesak'],
-            ['kode' => 'BRG-003', 'v' => 0.3367, 'status' => 'Belum Mendesak'],
+            ['kode' => 'BRG-004', 'v' => 0.7316, 'status' => 'Sangat Prioritas'],
+            ['kode' => 'BRG-001', 'v' => 0.6401, 'status' => 'Sangat Prioritas'],
+            ['kode' => 'BRG-002', 'v' => 0.5918, 'status' => 'Prioritas'],
+            ['kode' => 'BRG-010', 'v' => 0.5169, 'status' => 'Prioritas'],
+            ['kode' => 'BRG-005', 'v' => 0.4805, 'status' => 'Prioritas'],
+            ['kode' => 'BRG-009', 'v' => 0.4551, 'status' => 'Prioritas'],
+            ['kode' => 'BRG-007', 'v' => 0.4367, 'status' => 'Prioritas'],
+            ['kode' => 'BRG-008', 'v' => 0.4309, 'status' => 'Prioritas'],
+            ['kode' => 'BRG-003', 'v' => 0.3407, 'status' => 'Belum Mendesak'],
+            ['kode' => 'BRG-006', 'v' => 0.3186, 'status' => 'Belum Mendesak'],
         ];
 
         foreach ($expected as $idx => $row) {
