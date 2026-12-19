@@ -81,8 +81,8 @@ Password bawaan untuk akun berikut adalah `admin`.
 
 | Nama | Username | Peran |
 |---|---|---|
-| Hazmi | `kepalatoko` | Kepala Toko |
-| Admin Toko 1 | `admin1` | Admin |
+| Hazmi | `kepalatoko@gmail.com` | Kepala Toko |
+| Admin Toko 1 | `admin1@gmail.com` | Admin |
 
 ## Penggunaan TOPSIS
 

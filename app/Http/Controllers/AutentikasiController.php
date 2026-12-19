@@ -21,17 +21,19 @@ class AutentikasiController extends Controller
     public function login(Request $request): RedirectResponse
     {
         $credentials = $request->validate([
-            'username' => ['required', 'string'],
-            'password' => ['required', 'string'],
+            'username' => ['required', 'string', 'regex:/^[A-Za-z0-9._]+@gmail\.com$/i'],
+            'password' => ['required', 'string', 'min:5'],
         ], [
-            'username.required' => 'Username wajib diisi.',
+            'username.required' => 'Alamat Gmail wajib diisi.',
+            'username.regex' => 'Username harus berupa alamat Gmail yang berakhiran @gmail.com.',
             'password.required' => 'Password wajib diisi.',
+            'password.min' => 'Password minimal 5 karakter.',
         ]);
 
         if (! Auth::attempt($credentials, $request->boolean('remember'))) {
             return back()
                 ->withInput($request->only('username'))
-                ->withErrors(['login' => 'Username atau password salah.']);
+                ->withErrors(['login' => 'Alamat Gmail atau password yang Anda masukkan salah.']);
         }
 
         $request->session()->regenerate();

@@ -18,14 +18,15 @@
             <h1 class="mt-2 text-base font-bold text-[#141413]">Login Akun</h1>
         </div>
 
-        <form action="{{ route('login.post') }}" method="POST" class="p-6 space-y-4">
+        <form action="{{ route('login.post') }}" method="POST" class="p-6 space-y-4" novalidate>
             @csrf
 
             <div>
-                <label for="username" class="block text-sm font-medium text-zinc-800 mb-1">Username</label>
-                <input type="text" id="username" name="username" value="{{ old('username') }}" required autofocus
+                <label for="username" class="block text-sm font-medium text-zinc-800 mb-1">Username Gmail</label>
+                <input type="email" id="username" name="username" value="{{ old('username') }}" required autofocus
+                       pattern="[A-Za-z0-9._]+@gmail\.com"
                        class="w-full rounded border border-zinc-300 px-3 py-2 text-sm bg-white focus:border-[#175CD3]"
-                       placeholder="Masukkan username">
+                       placeholder="nama@gmail.com">
                 @error('username')
                     <p class="text-xs text-[#B42318] mt-1">{{ $message }}</p>
                 @enderror
@@ -35,8 +36,9 @@
                 <label for="password" class="block text-sm font-medium text-zinc-800 mb-1">Password</label>
                 <div class="relative">
                     <input type="password" id="password" name="password" required
+                           minlength="5"
                            class="w-full rounded border border-zinc-300 px-3 py-2 pr-11 text-sm bg-white focus:border-[#175CD3]"
-                           placeholder="Masukkan password (default: admin)">
+                           placeholder="Masukkan password">
                     <button type="button" id="toggle-password" class="absolute inset-y-0 right-0 flex w-10 items-center justify-center text-zinc-500 hover:text-[#141413]" aria-label="Tampilkan password" aria-pressed="false">
                         <svg id="eye-icon-hidden" class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3l18 18M10.6 6.2A9.8 9.8 0 0 1 12 6c6 0 9.5 6 9.5 6a16.8 16.8 0 0 1-2.2 3.1M6.2 6.2C3.8 8 2.5 12 2.5 12s3.5 6 9.5 6a9.4 9.4 0 0 0 3-.5"/>
@@ -118,8 +120,12 @@
     @if(session('success'))
         showToast(@json(session('success')), 'success');
     @endif
-    @if($errors->any())
-        showToast(@json($errors->first()), 'error');
+    @if($errors->has('login'))
+        showToast(@json($errors->first('login')), 'error');
+    @elseif($errors->has('username'))
+        showToast(@json($errors->first('username')), 'error');
+    @elseif($errors->has('password'))
+        showToast(@json($errors->first('password')), 'error');
     @endif
 </script>
 </body>

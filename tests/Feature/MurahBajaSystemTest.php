@@ -52,7 +52,7 @@ class MurahBajaSystemTest extends TestCase
 
     public function test_spk_rejects_weights_not_summing_to_one(): void
     {
-        $admin = User::where('username', 'admin1')->firstOrFail();
+        $admin = User::where('username', 'admin1@gmail.com')->firstOrFail();
 
         $response = $this->actingAs($admin)->post(route('spk.hitung'), [
             'periode' => '2026-12',
@@ -71,8 +71,8 @@ class MurahBajaSystemTest extends TestCase
 
     public function test_role_access_control_enforced(): void
     {
-        $admin = User::where('username', 'admin1')->firstOrFail();
-        $kepalaToko = User::where('username', 'kepalatoko')->firstOrFail();
+        $admin = User::where('username', 'admin1@gmail.com')->firstOrFail();
+        $kepalaToko = User::where('username', 'kepalatoko@gmail.com')->firstOrFail();
 
         // Admin bisa akses menu operasional & SPK, dilarang akses monitoring & kelola admin
         $this->actingAs($admin)->get(route('spk.index'))->assertOk();
@@ -95,7 +95,7 @@ class MurahBajaSystemTest extends TestCase
 
     public function test_barang_masuk_and_barang_keluar_update_stock_safely(): void
     {
-        $admin = User::where('username', 'admin1')->firstOrFail();
+        $admin = User::where('username', 'admin1@gmail.com')->firstOrFail();
         $barang = Barang::where('kode_barang', 'BRG-001')->firstOrFail();
         $stokAwal = $barang->stok;
 

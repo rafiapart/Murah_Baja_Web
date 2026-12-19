@@ -29,12 +29,13 @@ class KelolaAdminController extends Controller
     {
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:100'],
-            'username' => ['required', 'string', 'max:50', 'alpha_dash', 'unique:users,username'],
-            'password' => ['required', 'string', 'min:6'],
+            'username' => ['required', 'string', 'max:100', 'regex:/^[A-Za-z0-9._]+@gmail\.com$/i', 'unique:users,username'],
+            'password' => ['required', 'string', 'min:5'],
             'role' => ['required', 'in:admin,kepala_toko'],
         ], [
             'username.unique' => 'Username sudah digunakan.',
-            'username.alpha_dash' => 'Username hanya boleh berisi huruf, angka, tanda hubung, dan garis bawah.',
+            'username.regex' => 'Username harus berupa alamat Gmail yang berakhiran @gmail.com.',
+            'password.min' => 'Password minimal 5 karakter.',
         ]);
 
         User::create([
@@ -51,11 +52,13 @@ class KelolaAdminController extends Controller
     {
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:100'],
-            'username' => ['required', 'string', 'max:50', 'alpha_dash', 'unique:users,username,'.$user->id],
-            'password' => ['nullable', 'string', 'min:6'],
+            'username' => ['required', 'string', 'max:100', 'regex:/^[A-Za-z0-9._]+@gmail\.com$/i', 'unique:users,username,'.$user->id],
+            'password' => ['nullable', 'string', 'min:5'],
             'role' => ['required', 'in:admin,kepala_toko'],
         ], [
             'username.unique' => 'Username sudah digunakan.',
+            'username.regex' => 'Username harus berupa alamat Gmail yang berakhiran @gmail.com.',
+            'password.min' => 'Password minimal 5 karakter.',
         ]);
 
         $payload = [

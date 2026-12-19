@@ -84,8 +84,10 @@
             </div>
 
             <div>
-                <label for="username" class="block text-xs font-semibold text-zinc-800 mb-1">Username</label>
-                <input type="text" id="username" name="username" value="{{ old('username', $editUser?->username) }}" required
+                <label for="username" class="block text-xs font-semibold text-zinc-800 mb-1">Username Gmail</label>
+                <input type="email" id="username" name="username" value="{{ old('username', $editUser?->username) }}" required
+                       pattern="[A-Za-z0-9._]+@gmail\.com"
+                       placeholder="nama@gmail.com"
                        class="w-full rounded border border-zinc-300 px-3 py-2 text-sm bg-white">
             </div>
 
@@ -103,7 +105,9 @@
                     Password {{ $editUser ? '(kosongkan jika tidak diubah)' : '' }}
                 </label>
                 <input type="password" id="password" name="password" {{ $editUser ? '' : 'required' }}
+                       minlength="5"
                        class="w-full rounded border border-zinc-300 px-3 py-2 text-sm bg-white">
+                <p class="mt-1 text-[11px] text-zinc-500">Minimal 5 karakter (huruf/angka boleh)</p>
             </div>
 
             <button type="submit"
